@@ -1,0 +1,11 @@
+{
+  "name": "@derkleinlord/website-layout",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": { "types": "./index.d.ts", "import": "./index.js" },
+    "./styles.css": "./styles.css"
+  },
+  "files": ["index.js", "index.d.ts", "styles.css"],
+  "peerDependencies": { "react": "^18.3.0 || ^19.0.0" }
+}

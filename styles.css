@@ -1,0 +1,66 @@
+.website-layout {
+  --website-max-width: 76rem;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: var(--website-text, #1d2735);
+  background: var(--website-background, #f5f7fa);
+}
+.website-layout__header,
+.website-layout__footer {
+  color: var(--website-text, #1d2735);
+  background: var(--website-surface, #fff);
+}
+.website-layout__header { border-bottom: 1px solid var(--website-border, #dce2ea); }
+.website-layout__footer {
+  padding: 1rem clamp(1rem, 3vw, 2rem);
+  border-top: 1px solid var(--website-border, #dce2ea);
+  text-align: center;
+}
+.website-layout__bar,
+.website-layout__content {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--website-max-width);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, 2rem);
+}
+.website-layout__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1.5rem;
+  padding-block: .75rem;
+}
+.website-layout__brand,
+.website-layout__nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  color: inherit;
+  text-decoration: none;
+}
+.website-layout__brand { font-weight: 750; }
+.website-layout__brand img { object-fit: contain; }
+.website-layout__nav,
+.website-layout__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; }
+.website-layout__nav a { min-height: 44px; padding-inline: .65rem; border-radius: .4rem; }
+.website-layout__nav a:hover { text-decoration: underline; }
+.website-layout__nav a[aria-current='page'] {
+  color: var(--website-accent-text, #fff);
+  background: var(--website-accent, #245197);
+}
+.website-layout__actions { margin-inline-start: auto; }
+.website-layout__content { min-width: 0; padding-block: clamp(1rem, 3vw, 2rem); }
+.website-layout__skip { position: absolute; transform: translateY(-150%); }
+.website-layout__skip:focus {
+  z-index: 10;
+  transform: none;
+  padding: .75rem;
+  color: var(--website-text, #1d2735);
+  background: var(--website-surface, #fff);
+}
+@media (max-width: 48rem) {
+  .website-layout__nav { order: 1; flex-basis: 100%; }
+}
